@@ -1,0 +1,25 @@
+/* The mannequin beside the project text: a still picture, and on top of it the canvas mannequin.js draws on. */
+.mannequin { position: relative; display: block; width: min(300px, 100%, 31svh + 40px); margin: var(--s-6) auto 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mannequin:disabled { cursor: default; }
+.mannequin:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: var(--r-md); }
+/* the warm spot on the wall behind it */
+.mannequin::before { content: ""; position: absolute; inset: -6% -45% -4%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgb(220 190 140 / .13), rgb(220 190 140 / .05) 55%, transparent); }
+.mannequin :is(img, canvas) { display: block; width: 100%; height: auto; }
+.mannequin canvas { position: absolute; inset: 0; height: 100%; opacity: 0; transform-origin: 50% 96%; }
+.mannequin.is-live canvas { opacity: 1; }
+.mannequin.is-live img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .mannequin.is-live canvas { animation: mannequin-breath 2.4s ease-in-out infinite alternate paused; }
+  .mannequin.is-live.is-near canvas { animation-play-state: running; }
+}
+@keyframes mannequin-breath { to { scale: 1.004 1.007; } }
+@media (max-width: 1023px) {
+  /* phone and tablet: beside the heading, down to the chest */
+  .project-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s-4); margin-top: -36px; }
+  .project-head > h2 { padding-bottom: var(--s-3); }
+  .mannequin { flex: none; width: 164px; height: 180px; margin: 0; overflow: hidden; }
+  .mannequin:focus-visible { outline-offset: 2px; }
+  .mannequin :is(img, canvas) { -webkit-mask: linear-gradient(#000 122px, transparent 178px); mask: linear-gradient(#000 122px, transparent 178px); }
+  .mannequin::before { inset: 0; background: radial-gradient(closest-side, rgb(220 190 140 / .10), transparent); }
+  .mannequin canvas { height: auto; }
+}
