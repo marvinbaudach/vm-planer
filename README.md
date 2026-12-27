@@ -2,7 +2,7 @@
 
 VM-Planer is a working prototype for planning visual merchandising on a photo of the real shop. It
 is a personal project by [Marvin Baudach](https://www.linkedin.com/in/marvin-baudach). Demo video
-and walkthrough: [vm-planer.ch](https://vm-planer.ch).
+and walkthrough: [marvinbaudach.github.io/vm-planer](https://marvinbaudach.github.io/vm-planer/).
 
 1. **Prepare the photo:** mark the brand's area in a photo of the shop and clear the old stock.
 2. **Build the wall:** choose a brand and its guideline in plain language. A language model stocks
