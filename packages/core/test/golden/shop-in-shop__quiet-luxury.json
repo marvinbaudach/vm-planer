@@ -1,0 +1,175 @@
+{
+  "placements": [
+    {
+      "kind": "product",
+      "productId": "coat-black",
+      "slotId": "back-rail:0:1",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "jacket-olive",
+      "slotId": "back-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "top-cream",
+      "slotId": "back-rail:0:5",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-sand",
+      "slotId": "back-rail:0:7",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "look",
+      "lookId": "look-evening",
+      "slotId": "entrance-mq:0:0",
+      "reasons": [
+        {
+          "ruleId": "r2",
+          "text": "Look \"Evening\" on the entrance mannequin (\"A complete look at the entrance.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-navy",
+      "slotId": "entrance-rail:0:0",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the entrance."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-navy",
+      "slotId": "entrance-rail:0:2",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the entrance."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "dress-black",
+      "slotId": "entrance-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the entrance."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "coat-camel",
+      "slotId": "left-rail:0:1",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-cream",
+      "slotId": "left-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "top-sand",
+      "slotId": "left-rail:0:5",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r3",
+          "text": "Grouped by category: outerwear, knit, top, trousers, dress (\"Group by category.\")."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "kind": "capacity",
+      "message": "No free mannequin left for City; it is not shown."
+    },
+    {
+      "kind": "capacity",
+      "message": "No free mannequin left for Weekend; it is not shown."
+    }
+  ]
+}

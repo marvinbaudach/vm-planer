@@ -1,0 +1,106 @@
+import { DEFAULT_LIGHT } from "./project.ts";
+import type { Project } from "./schemas.ts";
+
+/** The example layout of the prototype: no photo, three detected fixtures, a mannequin and a table with the trainers, stocked with BOSS's products. */
+export const EXAMPLE_PROJECT: Project = {
+  id: "example",
+  photoUrl: null,
+  region: { x: 0.225, y: 0.12, width: 0.55, height: 0.7 },
+  detected: [
+    { id: "det-cabinet", type: "cabinet", x: 0, width: 0.14, keep: true },
+    { id: "det-rail", type: "rail", x: 0.2, width: 0.3, keep: true },
+    { id: "det-shelf", type: "shelf", x: 0.55, width: 0.16, keep: true },
+  ],
+  clearedPhotoUrl: null,
+  removeUnlisted: false,
+  fixtures: [
+    {
+      id: "det-cabinet",
+      type: "cabinet",
+      origin: "detected",
+      depth: "wall",
+      x: 0,
+      width: 0.14,
+      columns: 0,
+      rows: 0,
+      slots: [],
+    },
+    {
+      id: "det-rail",
+      type: "rail",
+      origin: "detected",
+      depth: "wall",
+      x: 0.2,
+      width: 0.3,
+      columns: 4,
+      rows: 1,
+      slots: [
+        {
+          productId: "boss-suede-jacket",
+          display: "hanging_front",
+          quantity: 3,
+        },
+        {
+          productId: "boss-suit-jacket",
+          display: "hanging_front",
+          quantity: 3,
+        },
+        {
+          productId: "boss-suit-trousers",
+          display: "hanging_side",
+          quantity: 3,
+        },
+        null,
+      ],
+    },
+    {
+      id: "det-shelf",
+      type: "shelf",
+      origin: "detected",
+      depth: "wall",
+      x: 0.55,
+      width: 0.16,
+      columns: 2,
+      rows: 3,
+      slots: [
+        null,
+        null,
+        { productId: "boss-knit-polo", display: "folded_stack", quantity: 3 },
+        { productId: "boss-shirt", display: "folded_single", quantity: 1 },
+        null,
+        null,
+      ],
+    },
+    {
+      id: "added-mannequin",
+      type: "mannequin",
+      origin: "added",
+      depth: "front",
+      x: 0.66,
+      width: 0.1,
+      columns: 1,
+      rows: 3,
+      slots: [
+        { productId: "boss-polo", display: "worn", quantity: 1 },
+        { productId: "boss-trousers", display: "worn", quantity: 1 },
+        null,
+      ],
+    },
+    {
+      id: "added-table",
+      type: "table",
+      origin: "added",
+      depth: "front",
+      x: 0.28,
+      width: 0.2,
+      columns: 2,
+      rows: 1,
+      slots: [
+        { productId: "boss-trainers", display: "standing", quantity: 1 },
+        null,
+      ],
+    },
+  ],
+  light: { ...DEFAULT_LIGHT },
+  versions: [],
+};

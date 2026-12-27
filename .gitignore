@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vite/
+.pipeline-*
+.cache/
+
+# Render-probe cases: photos may be rights-restricted, so only case.json is tracked.
+# Ignore the children, not the folders: a negation cannot re-include inside an ignored directory.
+apps/api/probe/cases/*/*
+!apps/api/probe/cases/*/case.json

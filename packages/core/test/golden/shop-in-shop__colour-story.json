@@ -1,0 +1,184 @@
+{
+  "placements": [
+    {
+      "kind": "product",
+      "productId": "top-cream",
+      "slotId": "back-rail:0:1",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-sand",
+      "slotId": "back-rail:0:4",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "coat-camel",
+      "slotId": "back-rail:0:6",
+      "reasons": [
+        {
+          "ruleId": "r2",
+          "text": "At eye level as a hero piece (\"Hero pieces at eye level.\")."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-cream",
+      "slotId": "back-shelf:2:1",
+      "reasons": [
+        {
+          "ruleId": "r2",
+          "text": "At eye level as a hero piece (\"Hero pieces at eye level.\")."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this shelf (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "look",
+      "lookId": "look-city",
+      "slotId": "entrance-mq:0:0",
+      "reasons": [
+        {
+          "ruleId": "r3",
+          "text": "Look \"City\" on the entrance mannequin (\"Dress the window mannequin in a complete look.\")."
+        },
+        {
+          "ruleId": "r3",
+          "text": "No window in this format, so placed at the entrance (\"Dress the window mannequin in a complete look.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-navy",
+      "slotId": "entrance-rail:0:0",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the entrance."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-navy",
+      "slotId": "entrance-rail:0:2",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the entrance."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "dress-black",
+      "slotId": "entrance-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "r2",
+          "text": "At eye level as a hero piece (\"Hero pieces at eye level.\")."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "top-sand",
+      "slotId": "left-rail:0:1",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "jacket-olive",
+      "slotId": "left-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "coat-black",
+      "slotId": "left-rail:0:5",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r1",
+          "text": "Sorted light to dark on this rail (\"a colour gradient from light to dark\")."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "ruleId": "r3",
+      "kind": "zoneFallback",
+      "message": "No window in this format; ‘Dress the window mannequin in a complete look.’ was applied to the entrance instead."
+    },
+    {
+      "kind": "capacity",
+      "message": "No free mannequin left for Evening; it is not shown."
+    },
+    {
+      "kind": "capacity",
+      "message": "No free mannequin left for Weekend; it is not shown."
+    }
+  ]
+}

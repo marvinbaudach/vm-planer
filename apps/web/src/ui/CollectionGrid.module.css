@@ -1,0 +1,72 @@
+.section {
+  /* Takes the height the format switcher and the editor leave over, so
+     Apply and the error banner stay in view; the grid scrolls inside. */
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 9rem;
+}
+
+.grid {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  /* Room for the focus ring, which the scroll area would clip. */
+  padding: var(--space-1);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-1);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  text-align: left;
+}
+
+.item:hover {
+  background: var(--color-neutral-bg);
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--color-accent);
+  background: var(--color-neutral-bg);
+}
+
+.image,
+.swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.swatch {
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.swatchLight {
+  color: #24211d;
+}
+
+.swatchDark {
+  color: #ffffff;
+}
+
+.name {
+  font-size: var(--font-size-small);
+  line-height: 1.25;
+}

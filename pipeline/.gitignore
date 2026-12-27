@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+work/
+out/
+viewer/dist/
+viewer/public/models/
+viewer/public/hdri/
+viewer/public/reference/
+*.blend1

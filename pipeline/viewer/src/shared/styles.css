@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.bench,
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-rows: auto auto;
+  min-height: 100vh;
+}
+
+.stage {
+  overflow: auto;
+  background: #111;
+}
+
+.preview .stage {
+  /* Light neutral studio backdrop so dark garments (navy, black) stay readable. */
+  background: linear-gradient(#dedbd5, #cdc9c2);
+}
+
+.canvas-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.preview .canvas-frame {
+  aspect-ratio: auto;
+  height: 100vh;
+}
+
+aside {
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+aside h1 {
+  font-size: 1.1rem;
+}
+
+aside h2 {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.25rem;
+}
+
+aside label {
+  display: block;
+  margin: 0.25rem 0;
+}
+
+aside small {
+  display: block;
+  opacity: 0.7;
+}
+
+progress {
+  width: 100%;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.1rem 0.75rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+dl div {
+  display: contents;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.comparison {
+  grid-column: 1 / -1;
+  padding: 0.75rem 1rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.pair img {
+  width: 100%;
+  height: auto;
+}
+
+.fps {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  width: 100%;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.15rem 0.4rem;
+  border-bottom: 1px solid #8884;
+}
+
+.violation {
+  color: #c0392b;
+}

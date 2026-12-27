@@ -1,0 +1,50 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.frame {
+  display: grid;
+  flex: 1;
+  grid-template-columns:
+    var(--panel-width-left) minmax(0, 1fr)
+    var(--panel-width-right);
+  grid-template-rows: var(--top-bar-height) minmax(0, 1fr);
+  grid-template-areas:
+    "top top top"
+    "left scene right";
+  min-height: 0;
+  min-width: var(--min-desktop-width);
+}
+
+.top {
+  grid-area: top;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.left,
+.right {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--color-surface);
+}
+
+.left {
+  grid-area: left;
+  border-right: 1px solid var(--color-border);
+}
+
+.right {
+  grid-area: right;
+  border-left: 1px solid var(--color-border);
+}
+
+.scene {
+  grid-area: scene;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-neutral-bg);
+}

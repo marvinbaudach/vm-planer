@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "position": [0.5, 1.45, 3.4],
+    "target": [0, 1.0, -0.6],
+    "fovDeg": 35
+  },
+  "floor": { "widthM": 6, "depthM": 6, "color": "#b9b2a6" },
+  "wall": { "z": -1.2, "widthM": 6, "heightM": 3, "color": "#e8e3da" },
+  "rail": {
+    "z": -0.6,
+    "heightM": 1.75,
+    "lengthM": 2.4,
+    "radiusM": 0.0125,
+    "hookRiseM": 0.12
+  },
+  "garments": [
+    { "url": "models/fixture-outerwear.glb", "x": -0.6 },
+    { "url": "models/fixture-knit.glb", "x": 0 },
+    { "url": "models/fixture-dress.glb", "x": 0.6 }
+  ],
+  "spot": {
+    "position": [1.4, 2.8, 1.6],
+    "target": [0, 1.1, -0.6],
+    "angleDeg": 30,
+    "penumbra": 0.4,
+    "radiusM": 0.1,
+    "powerW": 600,
+    "color": "#fff1de"
+  },
+  "hdri": { "file": "hdri/photo_studio_loft_hall_1k.hdr", "intensity": 0.5 },
+  "render": { "resolution": "720p", "timeBudgetS": 20, "sampleTarget": 256 }
+}

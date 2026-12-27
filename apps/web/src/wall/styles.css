@@ -1,0 +1,226 @@
+@import "tailwindcss" source(none);
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/bodoni-moda";
+
+/* Class detection only looks at the wall page, not at the 3D planner. */
+@source "./";
+@source "../../wall.html";
+
+@theme {
+  --color-*: initial;
+  --color-ground: #141312;
+  --color-surface: #1c1b19;
+  --color-line: #2e2c29;
+  --color-line-strong: #4a4742;
+  --color-ink: #eeeae3;
+  --color-muted: #a9a398;
+  --color-accent: #dccba3;
+  --color-paper: #f7f4ee;
+  --color-sketch: #141312;
+  --color-sketch-faint: #6f675d;
+  --color-paper-shade: #e3dccd;
+  --color-danger: #eb9a84;
+  /* A refusal: the notice's text and the slot's ring. */
+  --color-warn: #f2a65a;
+
+  --font-display: "Bodoni Moda Variable", Didot, serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+
+  /* Every `transition` is quick and calm; none of them touches the layout. */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: ease-out;
+
+  /* New things appear (`fade-in`, `settle-in`), waiting breathes (`pulse-soft`), outlines creep (`ants`). */
+  --animate-fade-in: fade-in 180ms ease-out backwards;
+  --animate-settle-in: settle-in 180ms ease-out backwards;
+  --animate-pulse-soft: pulse-soft 1.8s ease-in-out infinite;
+
+  /* The dashes of an outline creep along it; the end is one dash period (6 + 6), so it loops. */
+  --animate-ants: ants 1.2s linear infinite;
+
+  /* A render answers once, after about a minute: the bar is an estimate that slows and never fills. */
+  --animate-render-estimate: render-estimate 90s ease-out forwards;
+
+  /* A refused slot's ring: lit at once, gone after 600 ms. */
+  --animate-refuse: refuse 600ms ease-out forwards;
+
+  /* The picture of an arrangement the AI has just made comes in once. */
+  --animate-picture-in: fade-in 400ms ease-out backwards;
+
+  /* The frame of a fixture that has just become the selection: a halo leaves it once. */
+  --animate-select-pulse: select-pulse 700ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* From above, so a late element never reaches below the box that holds it. */
+  @keyframes settle-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes refuse {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes select-pulse {
+    from {
+      box-shadow:
+        0 0 0 1px var(--color-sketch),
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 80%, transparent);
+    }
+    to {
+      box-shadow:
+        0 0 0 1px var(--color-sketch),
+        0 0 0 0.9em color-mix(in srgb, var(--color-accent) 0%, transparent);
+    }
+  }
+
+  @keyframes pulse-soft {
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes ants {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  @keyframes render-estimate {
+    from {
+      transform: scaleX(0);
+    }
+    50% {
+      transform: scaleX(0.75);
+    }
+    to {
+      transform: scaleX(0.95);
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color-scheme: dark;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /*
+   * The frame's handles sit on the photo, which can be as light as the accent ring: a dark ring
+   * inside it (filling the gap to the outline) and a dark halo outside make it a double ring
+   * that reads on light and dark photos alike.
+   */
+  [data-corner]:focus-visible,
+  [data-edge]:focus-visible,
+  [data-point]:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--color-ground),
+      0 0 0 6px var(--color-ground);
+  }
+
+  /* Clickable things say so; a disabled one says it does not react. */
+  button:enabled,
+  input:enabled[type="checkbox"],
+  input:enabled[type="range"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/*
+ * While a piece is carried (`data-carrying` on the sketch's region) only slots take the pointer,
+ * so a drag reaches the slot under it, not the box, tag, handle or cross that lies over it. It
+ * is outside every layer so that it wins over the `pointer-events-auto` utilities (layered) of
+ * the tags and the crosses, whatever their order in the sheet. The pad of a mannequin's slot is
+ * a pseudo-element of the button and keeps the pointer with it.
+ */
+[data-carrying] * {
+  pointer-events: none;
+}
+
+[data-carrying] [data-slot] {
+  pointer-events: auto;
+}
+
+/* Reduced motion: nothing moves, colours still change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    scale: none !important;
+  }
+}
+
+/*
+ * The placement guide (step 3) prints alone: the app around its dialog is hidden, the dialog stops
+ * being a fixed, scrolling box so its sheet runs over as many pages as it needs, and the sheet is
+ * ink on white. Rows, figures and fixture blocks stay whole (`break-inside: avoid` on the sheet).
+ */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  /* The page margins take the root's scheme: dark on screen, so they would print near-black. */
+  html {
+    color-scheme: light;
+  }
+
+  body:has(> .guide-dialog[open]) > #root {
+    display: none;
+  }
+
+  .guide-dialog {
+    position: static;
+    inset: auto;
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    background: #fff;
+    color: var(--color-sketch);
+  }
+
+  /* Dark ink and the badges' fill are backgrounds, which a browser drops unless told not to. */
+  .guide-dialog * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -1,0 +1,13 @@
+node_modules
+.pnpm-store
+dist
+coverage
+pnpm-lock.yaml
+**/pnpm-lock.yaml
+pipeline/work
+pipeline/out
+pipeline/viewer/public
+*.blend1
+# Plan-conflict additions: these markdown tables are not Prettier-aligned.
+apps/web/public/env/
+# User-supplied source document, kept verbatim (untranslated); Prettier must not reformat it.

@@ -1,0 +1,198 @@
+{
+  "placements": [
+    {
+      "kind": "product",
+      "productId": "dress-black",
+      "slotId": "back-rail-1:0:4",
+      "reasons": [
+        {
+          "ruleId": "r4",
+          "text": "At eye level as a hero piece (\"Hero pieces at eye level.\")."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-sand",
+      "slotId": "back-rail-2:0:4",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the back wall."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-cream",
+      "slotId": "center-table-1:0:2",
+      "reasons": [
+        {
+          "ruleId": "r3",
+          "text": "In the centre because of \"Fold the knitwear on the centre table.\"."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "knit-navy",
+      "slotId": "center-table-2:0:2",
+      "reasons": [
+        {
+          "ruleId": "r3",
+          "text": "In the centre because of \"Fold the knitwear on the centre table.\"."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "look",
+      "lookId": "look-weekend",
+      "slotId": "entrance-mq:0:0",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule chose this look; it dresses a free mannequin in the entrance."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "coat-black",
+      "slotId": "entrance-rail:0:1",
+      "reasons": [
+        {
+          "ruleId": "r1",
+          "text": "In the entrance because of \"Outerwear first at the entrance\"."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "coat-camel",
+      "slotId": "entrance-rail:0:3",
+      "reasons": [
+        {
+          "ruleId": "r1",
+          "text": "In the entrance because of \"Outerwear first at the entrance\"."
+        },
+        {
+          "ruleId": "r4",
+          "text": "At eye level as a hero piece (\"Hero pieces at eye level.\")."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "jacket-olive",
+      "slotId": "entrance-rail:0:5",
+      "reasons": [
+        {
+          "ruleId": "r1",
+          "text": "In the entrance because of \"Outerwear first at the entrance\"."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "top-cream",
+      "slotId": "left-rail-lower:0:4",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the left wall."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "top-sand",
+      "slotId": "right-rail:0:4",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the right wall."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    },
+    {
+      "kind": "look",
+      "lookId": "look-city",
+      "slotId": "window-mq-1:0:0",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule chose this look; it dresses a free mannequin in the window."
+        }
+      ]
+    },
+    {
+      "kind": "look",
+      "lookId": "look-evening",
+      "slotId": "window-mq-2:0:0",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule chose this look; it dresses a free mannequin in the window."
+        }
+      ]
+    },
+    {
+      "kind": "product",
+      "productId": "trousers-navy",
+      "slotId": "window-plinth:0:1",
+      "reasons": [
+        {
+          "ruleId": "default-fill",
+          "text": "No rule placed this piece; it fills a free slot on the window."
+        },
+        {
+          "ruleId": "r2",
+          "text": "Grouped by category: outerwear, knit, trousers (\"Outerwear first at the entrance, then knitwear, then trousers.\")."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "ruleId": "r4",
+      "kind": "unsatisfiable",
+      "message": "Cream Cable Knit stays in the centre, kept there by ‘Fold the knitwear on the centre table.’; no free eye-level slot there for ‘Hero pieces at eye level.’."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+work
+out
+viewer/public
+dist
+.pnpm-store
+pnpm-lock.yaml
+*.blend1

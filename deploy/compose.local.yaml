@@ -1,0 +1,19 @@
+# Override for the smoke stack (`local-smoke.sh`): plain HTTP on 127.0.0.1:8080,
+# fake model provider, no real key. Use it as
+#   docker compose -f compose.yaml -f compose.local.yaml ...
+# with SITE_ADDRESS=:80 and an ACCESS_TOKEN in the environment.
+services:
+  api:
+    environment:
+      # The fake provider is refused when NODE_ENV=production.
+      NODE_ENV: development
+      MODEL_PROVIDER: fake
+      # Plain HTTP: a Secure cookie would never come back.
+      COOKIE_SECURE: "0"
+      # Never hand a key from the developer's shell to a throwaway container.
+      ANTHROPIC_API_KEY: ""
+
+  caddy:
+    # `!override` replaces the base list; a plain list would be appended to it.
+    ports: !override
+      - "127.0.0.1:8080:80"

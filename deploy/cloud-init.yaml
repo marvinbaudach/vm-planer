@@ -1,0 +1,53 @@
+#cloud-config
+# Bootstrap of the demo server (Ubuntu 24.04): Docker engine and the Compose
+# plugin from Docker's apt repository, log rotation, key-only ssh, unattended
+# upgrades and /opt/vm-planner. Pass it as the server's user data. After the
+# first boot, `cloud-init status --wait` returns when it is done.
+
+package_update: true
+package_upgrade: true
+ssh_pwauth: false
+
+packages:
+  - ca-certificates
+  - curl
+  - rsync
+  - unattended-upgrades
+
+write_files:
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "3" }
+      }
+  # The `00-` prefix wins over the drop-ins cloud images ship: sshd keeps the
+  # first value it reads.
+  - path: /etc/ssh/sshd_config.d/00-vm-planner.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin prohibit-password
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    permissions: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+
+runcmd:
+  # Docker's documented apt setup for Ubuntu.
+  - |
+    set -eu
+    install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+    chmod a+r /etc/apt/keyrings/docker.asc
+    . /etc/os-release
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu ${UBUNTU_CODENAME:-$VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - systemctl enable --now docker
+  - mkdir -p /opt/vm-planner
+  # ssh is socket-activated on 24.04: this does nothing while the service is not running.
+  - systemctl try-reload-or-restart ssh

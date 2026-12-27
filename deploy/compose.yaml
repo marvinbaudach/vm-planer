@@ -1,0 +1,88 @@
+# The production stack. Read from the release directory (`/opt/vm-planner/` on
+# the server), next to `Caddyfile`, `.env`, `site/`, `access/` and `api-context/`.
+# Compose fills the `${...}` values from that `.env`.
+name: vm-planner
+
+services:
+  api:
+    build:
+      context: ./api-context
+    image: vm-planner-api:local
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Resident set, measured on 27 Nov 2026: MobileSAM alone 442 MB after one run, peak about 555 MB.
+    # With the depth session as well: 526 MB steady and 768 MB at the peak with ONNX Runtime's CPU
+    # memory arena off (917 MB with it on). All figures are whole-process totals: they already include
+    # Node and sharp. Those were single runs, one model at a time. Outline and depth run side by side
+    # in detect: with a 2048 x 1542 photo and the fake provider the peak was 1324 MiB after five
+    # detects in a row and 1405 MiB with three at once (outside Docker, 27 Nov 2026).
+    mem_limit: 2g
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8787"
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: "1"
+      CACHE_DIR: /data/cache
+      MODEL_PROVIDER: anthropic
+      ACCESS_TOKEN: ${ACCESS_TOKEN:?ACCESS_TOKEN is required}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      HF_API_KEY: ${HF_API_KEY:-}
+      RATE_LIMIT_PER_IP_HOURLY: ${RATE_LIMIT_PER_IP_HOURLY:-}
+      RATE_LIMIT_GLOBAL_DAILY: ${RATE_LIMIT_GLOBAL_DAILY:-}
+    volumes:
+      - api-cache:/data/cache
+    healthcheck:
+      # The Debian slim image has no wget or curl; Node's own fetch does the job.
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8787/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    mem_limit: 256m
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?SITE_ADDRESS is required}
+      ACCESS_TOKEN: ${ACCESS_TOKEN:?ACCESS_TOKEN is required}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv/site:ro
+      - ./access:/srv/access:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  api-cache:
+  caddy-data:
+  caddy-config:

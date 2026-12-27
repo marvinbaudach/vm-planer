@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "source": { "text": "Hero pieces at eye level." },
+      "type": "maxPerFixture",
+      "scope": {},
+      "max": 0
+    }
+  ],
+  "unsupported": []
+}

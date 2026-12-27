@@ -1,0 +1,46 @@
+name: Quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # No `version` input: the action reads `packageManager` from package.json.
+      - uses: pnpm/action-setup@v6
+
+      # Node 22 is the lowest supported runtime, so the api's type stripping is
+      # tested there (type stripping is on by default from 22.18).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm --dir pipeline install --frozen-lockfile
+      - run: pnpm --dir pipeline typecheck
+      - run: pnpm --dir pipeline test
+      - run: node apps/api/src/main.ts --smoke
+
+      # The deploy scripts, then the whole stack: the api image, Caddy and the
+      # access gate on http://127.0.0.1:8080 with the fake model provider.
+      - run: shellcheck deploy/*.sh deploy/lib/*.sh
+      - name: Deploy smoke
+        timeout-minutes: 15
+        run: deploy/local-smoke.sh

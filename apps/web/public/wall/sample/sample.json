@@ -1,0 +1,63 @@
+{
+  "sign": { "x": 0.532, "y": 0.262, "size": 0.035, "shown": true },
+  "region": {
+    "x": 0.07,
+    "y": 0.2206,
+    "width": 0.804,
+    "height": 0.625
+  },
+  "detected": [
+    {
+      "id": "sample-rail-left",
+      "type": "rail",
+      "x": 0.1801,
+      "width": 0.2125,
+      "y": 0.2647,
+      "height": 0.4882,
+      "keep": true,
+      "empty": true
+    },
+    {
+      "id": "sample-table",
+      "type": "table",
+      "x": 0.2968,
+      "width": 0.532,
+      "y": 0.6094,
+      "height": 0.3788,
+      "depth": "front",
+      "keep": true,
+      "empty": true
+    },
+    {
+      "id": "sample-shelf",
+      "type": "shelf",
+      "x": 0.4401,
+      "width": 0.2684,
+      "y": 0.2294,
+      "height": 0.3059,
+      "keep": true,
+      "empty": true
+    },
+    {
+      "id": "sample-rail-right",
+      "type": "rail",
+      "x": 0.7601,
+      "width": 0.2217,
+      "y": 0.2647,
+      "height": 0.4882,
+      "keep": true,
+      "empty": true
+    }
+  ],
+  "added": [
+    {
+      "type": "mannequin",
+      "x": 0.0684
+    },
+    {
+      "type": "mannequin",
+      "x": 0.928,
+      "depth": "front"
+    }
+  ]
+}

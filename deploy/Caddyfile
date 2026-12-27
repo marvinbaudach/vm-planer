@@ -1,0 +1,83 @@
+# Site block of the demo link. Compose passes SITE_ADDRESS and ACCESS_TOKEN.
+#
+# SITE_ADDRESS is a host name on the server (Caddy then gets a certificate and
+# redirects HTTP to HTTPS) and `:80` in the local smoke stack (plain HTTP).
+#
+# A request is granted when its `vm_access` cookie equals ACCESS_TOKEN. The api
+# sets that cookie (`/api/session`) and guards `/api/rules` itself. Everything
+# else gets the "Access by link only" page with status 403. There is no access
+# log on purpose: the demo link carries the token in its path.
+
+{
+	admin off
+}
+
+# `-Server` makes the `header` block deferred: its operations run only when a
+# handler writes the response through it. Errors that `file_server` returns (the
+# 404 of an unknown path) are written by Caddy's error handling instead, so the
+# block is imported a second time under `handle_errors`.
+(security_headers) {
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	import security_headers
+
+	handle_errors {
+		import security_headers
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+
+	# The api: health check, the demo link, rules. It guards itself.
+	handle /api/* {
+		reverse_proxy api:8787 {
+			# Overwrite whatever the client sent. The api trusts the last entry
+			# (TRUST_PROXY=1), so the per-IP limit counts the real client.
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	# The demo link https://<host>/k/<token> becomes /api/session?k=<token>,
+	# which sets the cookie and redirects to /wall.html.
+	@pitch {
+		method GET HEAD
+		path_regexp pitch ^/k/([A-Za-z0-9._~-]+)$
+	}
+	handle @pitch {
+		rewrite * /api/session?k={re.pitch.1}
+		reverse_proxy api:8787 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	handle /robots.txt {
+		root * /srv/access
+		file_server
+	}
+
+	# An empty cookie must never equal an empty token.
+	@granted expression `{http.request.cookie.vm_access} != "" && {http.request.cookie.vm_access} == "{$ACCESS_TOKEN}"`
+	handle @granted {
+		root * /srv/site
+		header Cache-Control no-cache
+		file_server
+	}
+
+	handle {
+		root * /srv/access
+		rewrite * /index.html
+		header Cache-Control no-store
+		file_server {
+			status 403
+		}
+	}
+}

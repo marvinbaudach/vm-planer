@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "source": { "text": "Heroes belong at eye height." },
+      "type": "heroAtEyeLevel",
+      "selector": { "tags": ["hero"] }
+    }
+  ],
+  "unsupported": []
+}

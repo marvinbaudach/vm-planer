@@ -1,0 +1,44 @@
+{
+  "photo": "photo.jpg",
+  "region": { "x": 0.1, "y": 0.2, "width": 0.5, "height": 0.6 },
+  "regionWidthMeters": 3.2,
+  "keptFixtures": ["the clothing rail on the left, standing against the wall"],
+  "sketch": "sketch.png",
+  "fixtures": [
+    {
+      "number": 1,
+      "type": "rail",
+      "xPercent": 5,
+      "widthPercent": 40,
+      "depth": "wall",
+      "origin": "detected"
+    },
+    {
+      "number": 2,
+      "type": "table",
+      "xPercent": 55,
+      "widthPercent": 35,
+      "depth": "front",
+      "origin": "added"
+    }
+  ],
+  "placements": [
+    {
+      "fixture": 1,
+      "productIndex": 0,
+      "display": "hanging_front",
+      "quantity": 1
+    },
+    {
+      "fixture": 2,
+      "productIndex": 1,
+      "display": "folded_stack",
+      "quantity": 3
+    }
+  ],
+  "products": [
+    { "name": "Camel coat", "image": "product-1.png" },
+    { "name": "Grey knit", "image": "product-2.png" }
+  ],
+  "light": { "kelvin": 3000, "intensity": 60 }
+}

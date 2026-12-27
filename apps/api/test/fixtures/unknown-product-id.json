@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "source": { "text": "Hero pieces at eye level." },
+      "type": "zonePlacement",
+      "selector": { "productIds": ["no-such-product"] },
+      "zone": "window"
+    }
+  ],
+  "unsupported": []
+}

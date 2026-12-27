@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "source": { "text": "Hero pieces at eye level." },
+      "type": "heroAtEyeLevel",
+      "selector": { "tags": ["hero"] }
+    }
+  ],
+  "unsupported": [
+    { "text": "Keep it calm.", "reason": "Not a placement rule." },
+    { "text": "Use more red!", "reason": "Colour choice is not a rule yet." }
+  ]
+}
